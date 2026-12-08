@@ -1,6 +1,8 @@
 package com.example.assignmentone;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +22,10 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+    }
+
+    public void onTopicClicked(View view) {
+        String topic = view.getContentDescription().toString();
+        Toast.makeText(this, topic + " clicked", Toast.LENGTH_SHORT).show();
     }
 }
