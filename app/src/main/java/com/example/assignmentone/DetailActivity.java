@@ -1,6 +1,9 @@
 package com.example.assignmentone;
 
+import android.content.res.Resources;
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -23,5 +26,25 @@ public class DetailActivity extends AppCompatActivity {
             view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        int topicIndex = getIntent().getIntExtra(EXTRA_TOPIC_INDEX, 0);
+        Resources resources = getResources();
+        String[] titles = resources.getStringArray(R.array.string_array_titles);
+        String[] contents = resources.getStringArray(R.array.string_array_content);
+        String[] imageNames = resources.getStringArray(R.array.string_array_images);
+
+        TextView detailTitle = findViewById(R.id.detailTitle);
+        TextView detailContentTitle = findViewById(R.id.detailContentTitle);
+        TextView detailContent = findViewById(R.id.detailContent);
+        ImageView detailIcon = findViewById(R.id.detailIcon);
+
+        detailTitle.setText(titles[topicIndex]);
+        detailContentTitle.setText(titles[topicIndex]);
+        detailContent.setText(contents[topicIndex]);
+
+        String imageName = imageNames[topicIndex].trim();
+        int imageResourceId = resources.getIdentifier(imageName, "drawable", getPackageName());
+        detailIcon.setImageResource(imageResourceId);
+        detailIcon.setContentDescription(titles[topicIndex]);
     }
 }
