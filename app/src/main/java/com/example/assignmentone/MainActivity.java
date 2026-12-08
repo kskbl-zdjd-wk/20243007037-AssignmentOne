@@ -1,8 +1,8 @@
 package com.example.assignmentone;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,7 +25,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void onTopicClicked(View view) {
-        String topic = view.getContentDescription().toString();
-        Toast.makeText(this, topic + " clicked", Toast.LENGTH_SHORT).show();
+        int topicIndex = Integer.parseInt(view.getTag().toString());
+        Intent intent = new Intent(this, DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_TOPIC_INDEX, topicIndex);
+        startActivity(intent);
     }
 }
