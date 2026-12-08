@@ -17,13 +17,24 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        applySystemBarInsets();
+    }
+
+    /**
+     * Keeps the content clear of the status and navigation bars.
+     */
+    private void applySystemBarInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            view.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
     }
 
+    /**
+     * Handles all four topic buttons. Each ImageButton stores its matching
+     * array index in the tag attribute within both portrait and landscape layouts.
+     */
     public void onTopicClicked(View view) {
         int topicIndex = Integer.parseInt(view.getTag().toString());
         Intent intent = new Intent(this, DetailActivity.class);
