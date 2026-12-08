@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">CampusLife</string>
     <string name="main_banner">Welcome to\nCampusLife - Your\nPocket Guide to\nUniversity of Waikato</string>
+    <string name="main_banner_landscape">Welcome to CampusLife - Your\nPocket Guide to University of Waikato</string>
     <string name="facilities">Facilities</string>
     <string name="events">Events</string>
     <string name="clubs">Clubs</string>
